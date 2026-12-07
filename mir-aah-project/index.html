@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b66">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f6b66'/%3E%3Cellipse cx='32' cy='27' rx='15' ry='18' fill='%23e3f1ef' stroke='%23f2c14e' stroke-width='3'/%3E%3Ccircle cx='32' cy='29' r='4' fill='%230f6b66'/%3E%3C/svg%3E">
+<meta name="description" content="مِرآة: تقرير ذكي لحصص المعلمين بالعربية، مؤشرات تفاعل وملاحظات تطويرية مع اقتباسات من نص الحصة.">
+<title>مِرآة — مرآتك لتطوير حصصك</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1b2a3a;--mut:#5c6b7a;--pri:#0f6b66;--pri2:#e3f1ef;--ok:#1f7a4a;--okbg:#e6f4ec;--bad:#a8321f;--badbg:#fbeae6;--line:#dcd8cc;--onpri:#fff;--warn:#8a6100;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181f;--card:#18232d;--ink:#e8eef3;--mut:#9fb0bf;--pri:#4fc3b9;--pri2:#173a39;--ok:#6fd49c;--okbg:#15301f;--bad:#ff9d8a;--badbg:#3a1d17;--line:#2b3a47;--onpri:#0b1a18;--warn:#f2c14e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10181f;--card:#18232d;--ink:#e8eef3;--mut:#9fb0bf;--pri:#4fc3b9;--pri2:#173a39;--ok:#6fd49c;--okbg:#15301f;--bad:#ff9d8a;--badbg:#3a1d17;--line:#2b3a47;--onpri:#0b1a18;--warn:#f2c14e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;line-height:1.8;font-size:16px}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{font-size:22px;margin:0;line-height:1.4}header span{color:var(--mut);font-size:14px;display:block}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:18px}label{display:block;font-weight:500;margin:10px 0 4px}
+select,input[type=text],textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:170px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 18px;background:var(--pri);color:var(--onpri);font-weight:700}
+button.alt{background:var(--pri2);color:var(--pri)}button:disabled{opacity:.5;cursor:not-allowed}
+.err{color:var(--bad);margin:8px 0;font-weight:500}.hint{color:var(--mut);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:560px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--pri2);border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font-size:26px;color:var(--pri)}
+.col{border-radius:12px;padding:12px;margin-bottom:10px}.g{background:var(--okbg)}.r{background:var(--badbg)}
+.col h3{margin:0 0 6px;font-size:16px}.g h3{color:var(--ok)}.r h3{color:var(--bad)}
+.item{margin:8px 0;padding-bottom:8px;border-bottom:1px dashed var(--line)}.item:last-child{border:0}
+.q{color:var(--mut);font-size:14px}video{width:100%;border-radius:10px;margin-top:8px;max-height:260px;background:#000}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pri);margin-inline-end:6px;animation:p 1s infinite}@keyframes p{50%{opacity:.25}}
+[hidden]{display:none!important}
+textarea{min-height:230px;resize:vertical}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.lbl{font-weight:500;margin:10px 0 4px}
+.file{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file label{margin:0;padding:10px 18px;border-radius:10px;background:var(--pri2);color:var(--pri);font-weight:700;cursor:pointer}
+.file input:focus-visible+label{outline:3px solid var(--pri);outline-offset:2px}
+.file span{color:var(--mut);font-size:14px;word-break:break-all}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.kpi{border-top:5px solid var(--line)}.kpi.good{border-top-color:var(--ok)}.kpi.mid{border-top-color:var(--warn)}.kpi.low{border-top-color:var(--bad)}
+.kpi small{display:block;color:var(--mut);font-size:13px;line-height:1.5}.kpi em{display:block;font-style:normal;font-weight:700;font-size:14px}
+.kpi.good em{color:var(--ok)}.kpi.mid em{color:var(--warn)}.kpi.low em{color:var(--bad)}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--pri2);color:var(--pri);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:500}
+.steps li::before{content:counter(s,arabic-indic) ". ";font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media print{header,#s1,#s2,button,.steps{display:none!important}body{background:#fff}.card{border:0}}
+</style>
+</head>
+<body>
+<header>
+<svg width="44" height="44" viewBox="0 0 64 64" role="img" aria-label="شعار مِرآة"><rect width="64" height="64" rx="16" fill="#0f6b66"/><ellipse cx="32" cy="27" rx="15" ry="18" fill="#e3f1ef" stroke="#f2c14e" stroke-width="3"/><path d="M24 22q8-8 16 0" stroke="#0f6b66" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="29" r="4" fill="#0f6b66"/><rect x="29" y="45" width="6" height="10" rx="3" fill="#f2c14e"/></svg>
+<div><h1>مِرآة</h1><span>شاهد حصتك كما يراها طلابك</span></div>
+</header>
+<main>
+<ol class="steps"><li>أدخل بيانات الحصة</li><li>الصق نصها أو أمله</li><li>اقرأ تقريرك</li></ol>
+<section class="card" id="s1">
+<h2>١. بيانات الحصة</h2>
+<div class="row"><div><label for="stage">المرحلة</label><select id="stage"><option value="">اختر…</option><option>ابتدائي</option><option>متوسط</option><option>ثانوي</option></select></div>
+<div><label for="subj">المادة</label><select id="subj"><option value="">اختر…</option><option>علوم</option><option>رياضيات</option><option>لغة عربية</option><option>اجتماعيات</option><option>لغة إنجليزية</option></select></div></div>
+<label for="goal">هدف الحصة (جملة واحدة، حتى ١٥٠ حرفًا)</label><input type="text" id="goal" maxlength="150" placeholder="مثال: أن يميّز الطلاب بين الخلية النباتية والحيوانية">
+<div class="lbl">فيديو الحصة (اختياري، للعرض فقط ويبقى على جهازك)</div><div class="file"><input type="file" id="vid" accept="video/mp4,video/webm,audio/mpeg,audio/mp4"><label for="vid">اختر ملفًا</label><span id="vidn">لم يُختر ملف</span></div>
+<video id="player" controls hidden></video>
+</section>
+<section class="card" id="s2">
+<h2>٢. نص الحصة</h2>
+<p class="hint">اكتب أو الصق النص، أو اضغط «إملاء» لتسجيله بصوتك. ابدأ كل سطر بـ «م:» للمعلم أو «ط:» للطلاب.</p>
+<textarea id="tx" aria-label="نص الحصة" placeholder="م: اليوم نتحدث عن الخلية. لماذا تظن أن النبات يحتاج جدارًا خلويًا؟&#10;ط: ليحميه."></textarea>
+<div class="hint" id="cnt"></div><div class="hint" id="info"></div><div class="err" id="err" role="alert"></div>
+<div class="actions"><button id="go">حلّل حصتي</button><button class="alt" id="demo">تجربة بنص جاهز</button><button class="alt" id="mic" hidden>🎙️ إملاء</button></div>
+<p class="note">للتحليل يُرسَل نص الحصة فقط إلى Claude، ولا يُرسَل الفيديو.</p>
+</section>
+<section id="out" hidden aria-live="polite">
+<div class="card"><h2>مؤشرات التفاعل</h2><div class="kpis" id="kpis"></div></div>
+<div class="card" id="rep"><h2>تقرير مِرآة</h2><div id="busy" hidden><span class="dot"></span>جارٍ إعداد التقرير…</div><div id="rbody"></div></div>
+</section>
+</main>
+<script>
+// ===== المنطق (قابل للاختبار) =====
+const SUF="(?:ون|وا|ا|ن|ي)?";
+const OPEN=new RegExp("(?:^|[^\\u0621-\\u064A])[وف]?(?:لماذا|ليش|ليه|كيف|ماذا لو|ماذا يحدث|ماذا يوحي|ماذا تتوقع"+SUF+"|ما الذي|ما الفرق|ما العلاقة|ما الصورة|ما الدليل|ما رايك(?:م|ن)?|ما السبب|(?:علل|فسر|اشرح|قارن)"+SUF+")(?![\\u0621-\\u064A])");
+const WHO=/^(م|معلم|معلمة|المعلم|المعلمة|أستاذ|أستاذة|الأستاذ|الأستاذة|ط|طالب|طالبة|طالبات|الطالب|الطالبة|الطالبات|الطلاب)\s*[:：]\s*(.*)$/;
+function parse(text){let last="م";return text.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(WHO);if(m){last=/^(ط|الط)/.test(m[1])?"ط":"م";return{who:last,t:m[2]}}return{who:last,t:l}});}
+function wc(s){return (s.match(/[\u0600-\u06FFA-Za-z0-9]+/g)||[]).length}
+function metrics(text){
+ const L=parse(text);let tw=0,sw=0,open=0,closed=0,maxRun=0;
+ for(const x of L){const n=wc(x.t);if(x.who==="م"){tw+=n;maxRun=Math.max(maxRun,n);
+  const qs=x.t.split(/[؟?]/).slice(0,-1);for(const q of qs){OPEN.test(norm(q.split(/[.!]/).pop()))?open++:closed++}}else sw+=n}
+ const tot=tw+sw;return{words:tot,teacherPct:tot?Math.round(tw*100/tot):0,open,closed,maxRun}}
+function clean(text){let removed=0;const T=/^\s*(?:[0-9٠-٩]{1,2}\s*:\s*)?[0-9٠-٩]{1,2}\s*:\s*[0-9٠-٩]{2}\s*/,D=/^\s*(?:[0-9٠-٩]*\s*(?:ساعة|ساعات|دقيقة|دقائق|دقيقتان|ثانية|ثوانٍ|ثوان|ثانيتان)\s*(?:و\s*)?[,،]?\s*)+$/;
+ const out=text.split(/\n/).map(l=>{if(D.test(l)){removed++;return""}const m=l.match(T);if(!m)return l;removed++;return l.slice(m[0].length)}).filter(l=>l.trim()!=="");return{text:out.join("\n"),removed}}
+function validate(v){
+ if(!v.stage||!v.subj)return"اختر المرحلة والمادة.";
+ if(!v.goal.trim())return"اكتب هدف الحصة.";
+ if(v.goal.length>150)return"الهدف أطول من ١٥٠ حرفًا.";
+ const w=parse(v.text).reduce((a,x)=>a+wc(x.t),0);if(w<30)return"النص قصير جدًا ("+w+" كلمة). أدخل ٣٠ كلمة على الأقل.";
+ if(w>3000)return"النص طويل ("+w+" كلمة). الحد ٣٠٠٠ كلمة، فالصق جزئًا أقصر (مثلًا أول ١٥ دقيقة).";
+ if(!/[\u0600-\u06FF]/.test(v.text))return"النص يجب أن يكون بالعربية.";return""}
+function norm(s){return String(s).replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/[.,،؛:!؟?"'«»“”…()\[\]\-–—]/g," ").replace(/\s+/g," ").trim()}
+const FEM=[["الطالبات","الطلاب"],["طالبات","طلاب"],["الطالبة","الطالب"],["طالبة","طالب"],["المعلمة","المعلم"],["معلمة","معلم"],["الأستاذة","الأستاذ"],["أستاذة","أستاذ"]];
+function masc(s){let t=String(s).replace(/([\u0621-\u064A])\u062A\u0650(?![\u0621-\u064A])/g,"$1\u062A\u064E");for(const[f,m]of FEM)t=t.split(f).join(m);return t}
+function quoteOK(q,text){const n=norm(q);return n.length>=2&&norm(text).includes(n)}
+function quoteStats(r,text){let t=0,ok=0;for(const k of["strengths","weaknesses","do","dont"])for(const i of r[k]){t++;if(quoteOK(i.quote,text))ok++}return{t,ok}}
+function checkReport(r,text){
+ if(!r||typeof r!=="object")return false;
+ for(const k of["strengths","weaknesses","do","dont"]){if(!Array.isArray(r[k])||!r[k].length)return false;
+  for(const i of r[k])if(typeof i.note!=="string"||typeof i.quote!=="string")return false}
+ return true}
+const DEMO="م: اليوم نتحدث عن الخلية. الخلية هي وحدة بناء الكائن الحي. النواة تتحكم في نشاط الخلية وتحمل المادة الوراثية. الجدار الخلوي موجود في الخلية النباتية فقط وهو يعطيها الصلابة. البلاستيدات الخضراء موجودة في النبات أيضًا وهي تصنع الغذاء. هل فهمتم؟\nط: نعم.\nم: ممتاز. لماذا تظنون أن الخلية الحيوانية لا تحتاج جدارًا خلويًا؟\nط: لأنها تتحرك.\nم: صحيح. الآن اكتبوا في دفاترهم الفرق بين الخلية النباتية والحيوانية وسأمر عليكم، وتذكروا أن الاختبار القصير يوم الأحد.";
+// ===== الواجهة =====
+const $=id=>document.getElementById(id);
+$("vid").onchange=e=>{const f=e.target.files[0];if(!f)return;const p=$("player");
+ if(!/^(video|audio)\//.test(f.type)){$("err").textContent="اختر ملف فيديو أو صوت فقط.";e.target.value="";return}
+ if(f.size>500*1024*1024){$("err").textContent="الملف كبير (الحد ٥٠٠ ميجابايت).";e.target.value="";return}
+ $("err").textContent="";$("vidn").textContent=f.name;if(p.src)URL.revokeObjectURL(p.src);p.src=URL.createObjectURL(f);p.hidden=false};
+$("demo").onclick=()=>{$("tx").value=DEMO;upd();$("stage").value="متوسط";$("subj").value="علوم";$("goal").value="أن يميّز الطلاب بين الخلية النباتية والحيوانية"};
+let dict=null,busyGo=false,listening=false;
+(async()=>{try{dict=await claude.use("dictation");if(dict){$("mic").hidden=false;
+ dict.onFinal(({text})=>{const t=$("tx");t.value+=(t.value&&!t.value.endsWith("\n")?"\n":"")+"م: "+text+"\n";upd()});
+ dict.onState(({state})=>{listening=state==="listening";$("mic").textContent=listening?"⏹️ إيقاف":"🎙️ إملاء"})}}catch(e){}})();
+$("mic").onclick=async()=>{try{listening?await dict.stop():await dict.start()}catch(e){if(e&&e.code==="not_granted")$("mic").hidden=true}};
+function esc(s){const d=document.createElement("div");d.textContent=String(s);return d.innerHTML}
+function kpis(m){const S={good:"جيد",mid:"يحتاج انتباهًا",low:"يحتاج تحسينًا"},q=m.open+m.closed,
+ a=m.teacherPct<=60?"good":m.teacherPct<=80?"mid":"low",b=!q?"low":m.open/q>=.5?"good":m.open/q>=.25?"mid":"low",c=m.maxRun<=40?"good":m.maxRun<=80?"mid":"low",
+ k=(cl,n,t,h)=>`<div class="kpi ${cl}"><b>${n}</b>${t}<em>${S[cl]}</em><small>${h}</small></div>`;
+ $("kpis").innerHTML=k(a,m.teacherPct+"%","نسبة حديث المعلم","الأفضل أقل من ٦٠٪")+k(b,q?m.open+" / "+q:"٠","الأسئلة المفتوحة من مجموع الأسئلة","الأفضل نصفها فأكثر")+k(c,m.maxRun,"أطول مقطع متواصل (كلمة)","الأفضل ألا يتجاوز ٤٠ كلمة")+(m.teacherPct===100?'<div class="hint" style="grid-column:1/-1">لم تُكتب أسطر للطلاب (ط:)، فقد لا تعكس النسبة الواقع.</div>':'')+'<p class="note" style="grid-column:1/-1;margin:0">الألوان إرشادية وليست معايير رسمية.</p>'}
+function col(t,cls,items,text){return`<div class="col ${cls}"><h3>${t}</h3>${items.map(i=>`<div class="item">${esc(masc(i.note))}<div class="q">«${esc(i.quote)}»${quoteOK(i.quote,text)?"":" ⚠ غير مطابق للنص"}</div></div>`).join("")}</div>`}
+function render(r,text){const q=quoteStats(r,text);$("rbody").innerHTML=`<p class="hint">اقتباسات مطابقة للنص: ${q.ok} من ${q.t}${q.ok<q.t?" — راجع الملاحظات المعلَّمة بـ ⚠ قبل الاعتماد عليها":""}</p>`+col("✅ المزايا","g",r.strengths,text)+col("⚠️ العيوب","r",r.weaknesses,text)+col("👍 افعل","g",r.do,text)+col("🚫 لا تفعل","r",r.dont,text)+'<p class="note">هذا التقرير أداة للتأمل الذاتي وتطوير الأداء، ولا يغني عن تقييم المشرف التربوي.</p>'}
+function prompt(v,m){return`أنت مدرّب تربوي خبير في تطوير الأداء الصفي للمعلمين العرب.
+السياق: نص حصة لمعلم مرحلة ${v.stage} في مادة ${v.subj}، هدفها: ${v.goal}. المؤشرات: نسبة حديث المعلم ${m.teacherPct}%، أسئلة مفتوحة ${m.open} من ${m.open+m.closed}، أطول مقطع ${m.maxRun} كلمة. «م» المعلم و«ط» الطلاب.
+المهمة: حلّل الحصة وولّد ملاحظات تطويرية.
+القيود: لا تذكر ما ليس في النص. كل ملاحظة تحمل quote هو اقتباس حرفي قصير من النص. نبرة محترمة. الفصحى فقط.
+الصياغة: خاطب المعلم بصيغة المذكر دائمًا في كل الملاحظات (مثل: طرحتَ، أحسنتَ، اطلب من الطالب، لا تقاطع)، واستخدم «الطلاب» و«الطالب» بصيغة المذكر، ولا تستخدم أي صيغة مؤنثة للمخاطب ولا كلمتي «المعلمة» و«الطالبات»، حتى لو وردتا في نص الحصة (الاقتباس وحده يبقى حرفيًا كما هو).
+صيغة المخرج: JSON فقط دون أي نص آخر: {"strengths":[3],"weaknesses":[3],"do":[3],"dont":[2]} وكل عنصر {"note":"...","quote":"..."}.
+النص:
+${v.text}`}
+$("go").onclick=async()=>{
+ if(busyGo)return;const cl=clean($("tx").value);if(cl.removed){$("tx").value=cl.text;upd()}$("info").textContent=cl.removed?"حُذفت "+cl.removed+" علامة وقت من النص تلقائيًا.":"";const v={stage:$("stage").value,subj:$("subj").value,goal:$("goal").value,text:cl.text};
+ const e=validate(v);$("err").textContent=e;if(e){$("out").hidden=true;return}
+ const m=metrics(v.text);$("out").hidden=false;kpis(m);$("out").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});$("rbody").innerHTML="";$("busy").hidden=false;busyGo=true;$("go").disabled=true;
+ let rep=null,why="";
+ try{if(typeof claude==="undefined")throw{code:"no_runtime"};const s=await claude.use("sample");if(!s)why="خدمة التحليل غير متاحة هنا.";else
+  for(let i=0;i<2&&!rep;i++){try{const r=await s.json(prompt(v,m),{cache:false});if(checkReport(r))rep=r}catch(x){if(x&&(x.code==="not_granted"||x.code==="rate_limited")){why=x.code==="rate_limited"?"كثرة الطلبات، حاول بعد قليل.":"لم يُمنح إذن التحليل.";break}}}
+ }catch(x){why=x&&x.code==="no_runtime"?"التقرير الذكي يعمل داخل claude.ai فقط.":"تعذّر التحليل."}
+ $("busy").hidden=true;busyGo=false;$("go").disabled=false;
+ if(rep)render(rep,v.text);else $("rbody").innerHTML=`<div class="err">${esc(why||"تعذّر توليد الملاحظات.")} تُعرض المؤشرات أعلاه وحدها.</div>`};
+function upd(){const w=parse(clean($("tx").value).text).reduce((a,x)=>a+wc(x.t),0);$("cnt").textContent="عدد الكلمات (بعد حذف علامات الوقت): "+w+" من ٣٠٠٠";$("cnt").style.color=w>3000?"var(--bad)":""}
+$("tx").addEventListener("input",upd);upd();
+</script>
+</body>
+</html>
